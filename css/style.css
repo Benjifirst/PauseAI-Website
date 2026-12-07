@@ -13,7 +13,9 @@
    .head           Kopfzeile eines Abschnitts: großer Satz, darunter die Einleitung in Grau
    .cards/.card    Karten mit Goldlinie links: Überschrift (Titelschrift), Text, Link/Knopf
    .block.dark     schwarzer Abschnitt (Warum)
-   .rows/.row      Zeilenliste: Marke links, Inhalt Mitte, Aktion rechts */
+   .rows/.row      Zeilenliste: Marke links, Inhalt Mitte, Aktion rechts
+   .facts/.fact    große Zahl in Gold, kurzer Text, Quelle als Link (Warum)
+   .faq            Fragen zum Aufklappen (details/summary), Quelle als Link */
 
 @font-face {
   font-family: 'Poiret One';
@@ -214,6 +216,9 @@ section.block.last { padding-bottom: var(--section); }
   .dark .label { color: var(--gold-light); }
   .dark .label::before, .dark .kicker::before { background: var(--gold-light); }
   .dark .card { border-left-color: var(--gold-light); }
+  .dark .fact { border-top-color: var(--ink-soft); }
+  .dark .fact .num, .dark .fact .src a { color: var(--gold-light); }
+  .dark .fact p { color: var(--on-ink); }
 }
 
 .card.dark { background: var(--ink); color: #fff; border-color: var(--ink); border-top-color: var(--gold); }
@@ -236,12 +241,29 @@ section.block.last { padding-bottom: var(--section); }
 .goal { margin: 28px 0 0; padding: 20px 24px; border-left: 2px solid var(--gold); background: var(--panel); font-size: 17px; max-width: 70ch; }
 .goal b { font-weight: 600; }
 
-/* Team: Gruppenfoto rechts neben Überschrift und Text (am Handy darunter) */
-.head.photo-head { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.head.photo-head .display { margin-bottom: 16px; }
-.team-photo { margin: 0; }
-.team-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.team-photo figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+/* Warum: Zahlen aus der Forschung (am Handy auf Schwarz, siehe unten) */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px var(--gap); }
+.fact { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; }
+.fact .num { font: 400 46px/1 var(--title); letter-spacing: .02em; color: var(--gold); margin: 0 0 12px; flex: 0 0 auto; }
+.fact p { margin: 0 0 12px; color: var(--muted); font-size: 15px; flex: 1; }
+.fact .src { margin: 0; flex: 0; font-size: 14px; }
+.fact .src a { color: var(--gold-deep); }
+.facts + .note { margin-top: 24px; }
+
+/* Häufige Fragen: zum Aufklappen, ohne JavaScript */
+.faq { border-top: 1px solid var(--line); max-width: 780px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 18px 44px 18px 0;
+  font: 400 23px/1.25 var(--title); letter-spacing: .02em; -webkit-text-stroke: .025em currentColor; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 13px; font: 300 28px/1 var(--body); color: var(--gold); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.faq .a { padding: 0 0 22px; max-width: 66ch; }
+.faq .a p { margin: 0 0 12px; font-size: 16px; color: var(--ink-soft); }
+.faq .a p:last-child { margin-bottom: 0; }
+.faq .src { font-size: 14px; color: var(--muted); }
+.faq .src a { color: var(--gold-deep); }
 
 /* ---------- Zeilen ---------- */
 .rows { border-top: 1px solid var(--ink); }
@@ -319,7 +341,8 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .stecker { max-width: 360px; margin-top: 8px; }
   .next-call { grid-template-columns: auto 1fr auto; }
   .cards, .cards.two { grid-template-columns: 1fr; }
-  .head, .head.photo-head { grid-template-columns: 1fr; gap: 16px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .head { grid-template-columns: 1fr; gap: 16px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 
@@ -343,6 +366,9 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
 
 @media (max-width: 640px) {
   :root { --gap: 16px; --section: 64px; }
+  .facts { grid-template-columns: 1fr; gap: 28px; }
+  .fact .num { font-size: 40px; }
+  .faq summary { font-size: 20px; padding: 16px 40px 16px 0; }
   .hero { padding: 40px 0 36px; }
   .next-call { margin-top: 40px; grid-template-columns: auto 1fr; gap: 0 16px; padding-left: 16px; }
   .next-call .go { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 18px; }
