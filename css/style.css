@@ -149,7 +149,7 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 /* Nur am Handy (≤ 640 px) bzw. nur am Laptop sichtbar; Handy-Regeln ganz unten */
 .nur-handy { display: none; }
 /* Kürzen und Aufklappen gibt es nur am Handy: am Laptop steht immer alles da */
-.lead-kurz, .more-btn { display: none; }
+.lead-more, .more-btn { display: none; }
 
 /* ---------- Kopfbereich ---------- */
 .hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
@@ -378,7 +378,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .next-call .countdown { order: 2; text-align: center; }
   .row { grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px 0; }
   .row .k { grid-column: 1 / -1; }
-  .row .k .big { display: inline; font-size: 20px; font-weight: 600; margin-right: 8px; }
+  .row .k .big { display: inline; font-size: 20px; font-weight: 600; margin-right: 4px; }
   .row[data-weekly] .tag { display: none; }   /* „jede Woche“ steht schon darüber */
   .row > :nth-child(2) { grid-column: 1; }
   .demands li { grid-template-columns: 32px 1fr; align-items: start; padding: 16px 0; }
@@ -453,8 +453,8 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .band .t-go { display: block; margin-top: 10px; font-size: 14px; color: var(--on-ink); }
 
   /* Kürzen und Aufklappen (nur mit JavaScript, sonst steht alles offen da) */
-  .js .lead-kurz { display: inline; }
-  .js .lead:not(.open) .lead-lang, .js .lead.open .lead-kurz { display: none; }
+  .js .lead:not(.open) .lead-more { display: inline; }
+  .js .lead:not(.open) .lead-extra { display: none; }
   .head { margin-bottom: 18px; }
   .js .more-btn {
     display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 4px;
