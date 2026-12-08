@@ -292,6 +292,13 @@ a.row:hover .v { text-decoration: underline; text-decoration-color: var(--gold);
 a.row:hover .arrow { transform: translateX(4px); }
 .row.empty { color: var(--muted); font-size: 15px; grid-template-columns: 1fr; }
 /* Liste ohne Markenspalte: nur Goldquadrat vor der Überschrift */
+/* Weiterlesen: Quellen mit Titel, einem Satz und Herkunft */
+.page h2 + .rows { border-top: 0; }
+.quellen .row { align-items: start; }
+.quellen .row .k { padding-top: 3px; }
+.quellen .row .v { display: block; font-weight: 600; }
+.quellen .row p { margin-top: 4px; max-width: 68ch; }
+
 .rows.plain .row { grid-template-columns: 1fr; }
 .rows.plain h3 { display: flex; align-items: baseline; gap: 12px; }
 .rows.plain h3::before { content: ''; width: var(--dot); height: var(--dot); background: var(--gold); flex: none; position: relative; top: -2px; }
