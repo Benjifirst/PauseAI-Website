@@ -70,7 +70,8 @@
         h.removeAttribute('tabindex'); h.removeAttribute('role'); h.removeAttribute('aria-expanded');
       }
     }
-    li.addEventListener('click', toggle);
+    // Ein Klick auf einen Quellenlink soll nur den Link öffnen, nicht zuklappen
+    li.addEventListener('click', function (e) { if (!e.target.closest('a')) toggle(); });
     h.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
