@@ -70,7 +70,8 @@
         h.removeAttribute('tabindex'); h.removeAttribute('role'); h.removeAttribute('aria-expanded');
       }
     }
-    li.addEventListener('click', toggle);
+    // Ein Klick auf einen Quellenlink soll nur den Link öffnen, nicht zuklappen
+    li.addEventListener('click', function (e) { if (!e.target.closest('a')) toggle(); });
     h.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
@@ -198,7 +199,7 @@
 
       var k = el('div', 'k date');
       k.appendChild(el('span', 'big', String(d.getUTCDate()).padStart(2, '0') + '.'));
-      k.appendChild(document.createTextNode(MONATE_KURZ[d.getUTCMonth()] + ' ' + d.getUTCFullYear()));
+      k.appendChild(document.createTextNode(' ' + MONATE_KURZ[d.getUTCMonth()] + ' ' + d.getUTCFullYear()));
       row.appendChild(k);
 
       var body = el('div');

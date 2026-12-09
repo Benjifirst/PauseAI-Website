@@ -13,7 +13,8 @@
    .head           Kopfzeile eines Abschnitts: großer Satz, darunter die Einleitung in Grau
    .cards/.card    Karten mit Goldlinie links: Überschrift (Titelschrift), Text, Link/Knopf
    .block.dark     schwarzer Abschnitt (Warum)
-   .rows/.row      Zeilenliste: Marke links, Inhalt Mitte, Aktion rechts */
+   .rows/.row      Zeilenliste: Marke links, Inhalt Mitte, Aktion rechts
+   .faq            Fragen zum Aufklappen (details/summary), Quelle als Link */
 
 @font-face {
   font-family: 'Poiret One';
@@ -147,7 +148,7 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 /* Nur am Handy (≤ 640 px) bzw. nur am Laptop sichtbar; Handy-Regeln ganz unten */
 .nur-handy { display: none; }
 /* Kürzen und Aufklappen gibt es nur am Handy: am Laptop steht immer alles da */
-.lead-kurz, .more-btn { display: none; }
+.lead-more, .more-btn { display: none; }
 
 /* ---------- Kopfbereich ---------- */
 .hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
@@ -214,6 +215,7 @@ section.block.last { padding-bottom: var(--section); }
   .dark .label { color: var(--gold-light); }
   .dark .label::before, .dark .kicker::before { background: var(--gold-light); }
   .dark .card { border-left-color: var(--gold-light); }
+  .dark .quote figcaption a { color: var(--gold-light); }
 }
 
 .card.dark { background: var(--ink); color: #fff; border-color: var(--ink); border-top-color: var(--gold); }
@@ -236,12 +238,23 @@ section.block.last { padding-bottom: var(--section); }
 .goal { margin: 28px 0 0; padding: 20px 24px; border-left: 2px solid var(--gold); background: var(--panel); font-size: 17px; max-width: 70ch; }
 .goal b { font-weight: 600; }
 
-/* Team: Gruppenfoto rechts neben Überschrift und Text (am Handy darunter) */
-.head.photo-head { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.head.photo-head .display { margin-bottom: 16px; }
-.team-photo { margin: 0; }
-.team-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.team-photo figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+/* Quellenangabe unter einem Text */
+.src { font-size: 14px; color: var(--muted); }
+.src a, .quote figcaption a { color: var(--gold-deep); }
+.demands .src { margin-top: 8px; font-size: 14px; }
+
+/* Häufige Fragen: zum Aufklappen, ohne JavaScript */
+.faq { border-top: 1px solid var(--line); max-width: 780px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 18px 44px 18px 0;
+  font: 400 23px/1.25 var(--title); letter-spacing: .02em; -webkit-text-stroke: .025em currentColor; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 13px; font: 300 28px/1 var(--body); color: var(--gold); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.faq .a { padding: 0 0 22px; max-width: 66ch; }
+.faq .a p { margin: 0 0 12px; font-size: 16px; color: var(--ink-soft); }
+.faq .a p:last-child { margin-bottom: 0; }
 
 /* ---------- Zeilen ---------- */
 .rows { border-top: 1px solid var(--ink); }
@@ -268,6 +281,13 @@ a.row:hover .v { text-decoration: underline; text-decoration-color: var(--gold);
 a.row:hover .arrow { transform: translateX(4px); }
 .row.empty { color: var(--muted); font-size: 15px; grid-template-columns: 1fr; }
 /* Liste ohne Markenspalte: nur Goldquadrat vor der Überschrift */
+/* Weiterlesen: Quellen mit Titel, einem Satz und Herkunft */
+.page h2 + .rows { border-top: 0; }
+.quellen .row { align-items: start; }
+.quellen .row .k { padding-top: 3px; }
+.quellen .row .v { display: block; font-weight: 600; }
+.quellen .row p { margin-top: 4px; max-width: 68ch; }
+
 .rows.plain .row { grid-template-columns: 1fr; }
 .rows.plain h3 { display: flex; align-items: baseline; gap: 12px; }
 .rows.plain h3::before { content: ''; width: var(--dot); height: var(--dot); background: var(--gold); flex: none; position: relative; top: -2px; }
@@ -319,7 +339,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .stecker { max-width: 360px; margin-top: 8px; }
   .next-call { grid-template-columns: auto 1fr auto; }
   .cards, .cards.two { grid-template-columns: 1fr; }
-  .head, .head.photo-head { grid-template-columns: 1fr; gap: 16px; }
+  .head { grid-template-columns: 1fr; gap: 16px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 
@@ -343,6 +363,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
 
 @media (max-width: 640px) {
   :root { --gap: 16px; --section: 64px; }
+  .faq summary { font-size: 20px; padding: 16px 40px 16px 0; }
   .hero { padding: 40px 0 36px; }
   .next-call { margin-top: 40px; grid-template-columns: auto 1fr; gap: 0 16px; padding-left: 16px; }
   .next-call .go { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 18px; }
@@ -350,7 +371,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .next-call .countdown { order: 2; text-align: center; }
   .row { grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px 0; }
   .row .k { grid-column: 1 / -1; }
-  .row .k .big { display: inline; font-size: 20px; font-weight: 600; margin-right: 8px; }
+  .row .k .big { display: inline; font-size: 20px; font-weight: 600; margin-right: 4px; }
   .row[data-weekly] .tag { display: none; }   /* „jede Woche“ steht schon darüber */
   .row > :nth-child(2) { grid-column: 1; }
   .demands li { grid-template-columns: 32px 1fr; align-items: start; padding: 16px 0; }
@@ -425,8 +446,8 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .band .t-go { display: block; margin-top: 10px; font-size: 14px; color: var(--on-ink); }
 
   /* Kürzen und Aufklappen (nur mit JavaScript, sonst steht alles offen da) */
-  .js .lead-kurz { display: inline; }
-  .js .lead:not(.open) .lead-lang, .js .lead.open .lead-kurz { display: none; }
+  .js .lead:not(.open) .lead-more { display: inline; }
+  .js .lead:not(.open) .lead-extra { display: none; }
   .head { margin-bottom: 18px; }
   .js .more-btn {
     display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 4px;
