@@ -8,7 +8,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite: Über uns, Warum (mit Zahlen aus der Forschung), Forderungen, Termine, Häufige Fragen, Mitmachen & Kontakt |
+| `index.html` | Startseite: Über uns, Warum, Forderungen, Termine, Häufige Fragen, Mitmachen & Kontakt |
 | `vorschlag.html`, `weiterlesen.html` | Eigene Seiten: unser Vorschlag, Lesestoff und Links |
 | `js/inhalte.js` | **Hier pflegen:** Call-Link, WhatsApp, E-Mail, Termine |
 | `js/main.js` | Logik: nächster Donnerstag-Call, Countdown, Terminliste |
