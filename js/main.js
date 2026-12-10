@@ -215,7 +215,7 @@
 
       var end = el('div');
       if (t.link) {
-        var a = el('a', 'button small', 'Details');
+        var a = el('a', 'button small', 'Details zu „' + t.titel + '“');
         external(a, t.link);
         end.appendChild(a);
       }
