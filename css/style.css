@@ -14,6 +14,7 @@
    .cards/.card    Karten mit Goldlinie links: Überschrift (Titelschrift), Text, Link/Knopf
    .block.dark     schwarzer Abschnitt (Warum)
    .rows/.row      Zeilenliste: Marke links, Inhalt Mitte, Aktion rechts
+   .facts/.fact    große Zahl in Gold, kurzer Text, Quelle als Link (Warum)
    .faq            Fragen zum Aufklappen (details/summary), Quelle als Link */
 
 @font-face {
@@ -215,7 +216,9 @@ section.block.last { padding-bottom: var(--section); }
   .dark .label { color: var(--gold-light); }
   .dark .label::before, .dark .kicker::before { background: var(--gold-light); }
   .dark .card { border-left-color: var(--gold-light); }
-  .dark .quote figcaption a { color: var(--gold-light); }
+  .dark .fact { border-top-color: var(--ink-soft); }
+  .dark .fact .num, .dark .fact .src a, .dark .quote figcaption a { color: var(--gold-light); }
+  .dark .fact p { color: var(--on-ink); }
 }
 
 .card.dark { background: var(--ink); color: #fff; border-color: var(--ink); border-top-color: var(--gold); }
@@ -242,6 +245,13 @@ section.block.last { padding-bottom: var(--section); }
 .src { font-size: 14px; color: var(--muted); }
 .src a, .quote figcaption a { color: var(--gold-deep); }
 .demands .src { margin-top: 8px; font-size: 14px; }
+
+/* Warum: Zahlen aus der Forschung (am Handy auf Schwarz, siehe unten) */
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px var(--gap); }
+.fact { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; }
+.fact .num { font: 400 46px/1 var(--title); letter-spacing: .02em; -webkit-text-stroke: .025em currentColor; color: var(--gold-deep); margin: 0 0 12px; flex: 0 0 auto; }
+.fact p { margin: 0 0 12px; color: var(--muted); font-size: 15px; flex: 1; }
+.fact .src { margin: 0; flex: none; font-size: 14px; }
 
 /* Häufige Fragen: zum Aufklappen, ohne JavaScript */
 .faq { border-top: 1px solid var(--line); max-width: 780px; }
@@ -339,6 +349,8 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .stecker { max-width: 360px; margin-top: 8px; }
   .next-call { grid-template-columns: auto 1fr auto; }
   .cards, .cards.two { grid-template-columns: 1fr; }
+  .facts { gap: 28px 20px; }
+  .fact .num { font-size: 36px; }
   .head { grid-template-columns: 1fr; gap: 16px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
@@ -363,6 +375,8 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
 
 @media (max-width: 640px) {
   :root { --gap: 16px; --section: 64px; }
+  .facts { grid-template-columns: 1fr; gap: 28px; }
+  .fact .num { font-size: 40px; }
   .faq summary { font-size: 20px; padding: 16px 40px 16px 0; }
   .hero { padding: 40px 0 36px; }
   .next-call { margin-top: 40px; grid-template-columns: auto 1fr; gap: 0 16px; padding-left: 16px; }
