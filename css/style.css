@@ -168,6 +168,9 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 }
 /* rechte Spalte so breit wie die Animation darüber (--hero-side): der Anmelde-Knopf steht mittig unter dem Logo */
 .next-call .go { justify-content: center; }
+/* Das Datum setzt main.js ein: ohne JavaScript fällt die Spalte weg */
+html:not(.js) .next-call .date { display: none; }
+html:not(.js) .next-call .info { grid-column: 1 / 3; }
 .next-call .date { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .next-call .wd, .next-call .mon { color: var(--gold-deep); }
 .next-call .day { font: 400 44px/1 var(--title); -webkit-text-stroke: .025em currentColor; margin: 2px 0; font-variant-numeric: tabular-nums; }
