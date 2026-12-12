@@ -372,7 +372,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .row { grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px 0; }
   .row .k { grid-column: 1 / -1; }
   .row .k .big { display: inline; font-size: 20px; font-weight: 600; margin-right: 4px; }
-  .row .k:empty { display: none; }   /* wöchentlicher Call: kein Datum, „Wöchentlich“ steht als Etikett beim Titel */
+  .row[data-weekly] .k { display: none; }   /* „Wöchentlich“ steht am Handy schon als Etikett beim Titel */
   .row > :nth-child(2) { grid-column: 1; }
   .demands li { grid-template-columns: 32px 1fr; align-items: start; padding: 16px 0; }
   .demands .num { font-size: 32px; }

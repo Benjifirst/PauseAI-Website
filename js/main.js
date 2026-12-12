@@ -164,6 +164,9 @@
     cd.textContent = n.live ? 'Läuft gerade' : countdownText(n.start - now);
     cd.classList.toggle('live', n.live);
 
+    var wd = document.querySelector('[data-weekly] .k .big');
+    if (wd) wd.textContent = WOCHENTAGE[cfg.wochenCall.wochentag].slice(0, 2);
+
     // Zeile in der Terminliste: Standard-Uhrzeit aus inhalte.js, beim nächsten Call
     // mit abweichender Uhrzeit ein Hinweis, damit oben und unten dasselbe steht.
     var time = document.querySelector('[data-weekly] [data-call-time]');
