@@ -137,9 +137,6 @@
     external(a, cfg.whatsapp);
   });
 
-  // Platzhalter (lokal, ohne eingesetztes Secret) wie ein leeres Feld behandeln
-  if (cfg.email && cfg.email.indexOf('%%') === 0) cfg.email = '';
-
   document.querySelectorAll('[data-email]').forEach(function (a) {
     if (!cfg.email) { a.hidden = true; return; }
     a.hidden = false;
@@ -163,6 +160,9 @@
     var cd = box.querySelector('.countdown');
     cd.textContent = n.live ? 'Läuft gerade' : countdownText(n.start - now);
     cd.classList.toggle('live', n.live);
+
+    var wd = document.querySelector('[data-weekly] .k .big');
+    if (wd) wd.textContent = WOCHENTAGE[cfg.wochenCall.wochentag].slice(0, 2);
 
     // Zeile in der Terminliste: Standard-Uhrzeit aus inhalte.js, beim nächsten Call
     // mit abweichender Uhrzeit ein Hinweis, damit oben und unten dasselbe steht.
@@ -216,6 +216,7 @@
       var end = el('div');
       if (t.link) {
         var a = el('a', 'button small', 'Details');
+        a.setAttribute('aria-label', 'Details zu „' + t.titel + '“');
         external(a, t.link);
         end.appendChild(a);
       }
