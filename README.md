@@ -14,7 +14,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 | `js/main.js` | Logik: nächster Donnerstag-Call, Countdown, Terminliste |
 | `js/zurueck.js` | „Zurück zur Startseite“ auf Unterseiten: kehrt an die vorherige Stelle zurück |
 | `css/style.css` | Gestaltung |
-| `impressum.html`, `datenschutz.html` | Rechtliches; Name und Anschrift stehen dort nur als `%%IMPRESSUM_…%%` (siehe „Veröffentlichen“) |
+| `impressum.html`, `datenschutz.html` | Rechtliches: Medieninhaber, Kontakt, Datenschutz |
 | `.github/workflows/pages.yml` | Veröffentlicht die Seite bei jedem Push auf `main` |
 | `assets/` | Logo, Icons, Vorschaubild für geteilte Links (`vorschau-startseite.jpg`), Protestfoto für den Kopf am Handy (`assets/fotos/`) |
 | `fonts/PoiretOne-Regular.ttf`, `fonts/OFL.txt` | Titelschrift, lokal eingebunden (kein Google Fonts), mit Lizenztext |
@@ -61,7 +61,7 @@ Bitte keine privaten Daten (Telefonnummern, Privatadressen, Passwörter) ins Rep
 
 Jeder Push auf `main` geht automatisch auf https://pauseai.at online (GitHub Pages, siehe Reiter *Actions*).
 
-Name und Anschrift im Impressum (der Name auch in der Datenschutzerklärung) stehen absichtlich nicht im Code. Sie liegen als Secrets unter *Settings → Secrets and variables → Actions* (`IMPRESSUM_NAME`, `IMPRESSUM_ANSCHRIFT`) und werden beim Veröffentlichen eingesetzt. Lokal sieht man deshalb nur die Platzhalter. Fehlt ein Secret, bricht die Veröffentlichung ab. Die Kontakt-E-Mail (offizielle PauseAI-Adresse) steht direkt in `js/inhalte.js`, `impressum.html` und `datenschutz.html`.
+Name und Ort im Impressum und in der Datenschutzerklärung stehen direkt im Code, ebenso die Kontakt-E-Mail (offizielle PauseAI-Adresse) in `js/inhalte.js`, `impressum.html` und `datenschutz.html`. Secrets braucht die Veröffentlichung keine.
 
 ## Lokal ansehen
 
