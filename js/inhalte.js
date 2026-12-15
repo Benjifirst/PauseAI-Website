@@ -32,14 +32,28 @@ window.PAUSEAI_AT = {
   // Format:
   // {
   //   datum: '2026-12-03',          // JJJJ-MM-TT
+  //   bis: '2026-12-04',            // optional: letzter Tag bei mehrtägigen Terminen
   //   beginn: '18:30',
+  //   ende: '20:00',                // optional: Endzeit
   //   titel: 'Vortragsabend: Was ist KI-Risiko?',
+  //   etikett: 'Demonstrationsteilnahme', // optional: Etikett beim Titel (sonst „Als Nächstes“ beim ersten Termin)
   //   untertitel: 'Ein Einstieg für alle, die neugierig sind.',
   //   ort: 'Wien, Ort folgt',
   //   ortOffen: true,               // optional: Ort steht noch nicht fest (wird dezent markiert)
   //   link: ''                      // optional: Anmeldung oder Details
   // },
   termine: [
+    {
+      datum: '2026-12-16',
+      bis: '2026-12-17',
+      beginn: '07:00',
+      ende: '08:59',
+      titel: 'Bei der Demonstration vor dem Tiroler Landhaus',
+      etikett: 'Demonstrationsteilnahme',
+      untertitel: 'Ein paar von uns sind Teil der Demo vor dem Landhaus und verteilen Flyer.',
+      ort: 'Tiroler Landhaus, Eduard-Wallnöfer-Platz 3, 6020 Innsbruck',
+      link: ''
+    },
     {
       datum: '2026-12-01',
       beginn: '18:00',
