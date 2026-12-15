@@ -137,9 +137,6 @@
     external(a, cfg.whatsapp);
   });
 
-  // Platzhalter (lokal, ohne eingesetztes Secret) wie ein leeres Feld behandeln
-  if (cfg.email && cfg.email.indexOf('%%') === 0) cfg.email = '';
-
   document.querySelectorAll('[data-email]').forEach(function (a) {
     if (!cfg.email) { a.hidden = true; return; }
     a.hidden = false;
