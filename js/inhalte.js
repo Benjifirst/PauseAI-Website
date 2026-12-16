@@ -45,7 +45,6 @@ window.PAUSEAI_AT = {
   termine: [
     {
       datum: '2026-12-16',
-      bis: '2026-12-17',
       beginn: '07:00',
       ende: '08:59',
       titel: 'Bei der Demonstration vor dem Tiroler Landhaus',
