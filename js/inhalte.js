@@ -40,7 +40,12 @@ window.PAUSEAI_AT = {
   //   untertitel: 'Ein Einstieg für alle, die neugierig sind.',
   //   ort: 'Wien, Ort folgt',
   //   ortOffen: true,               // optional: Ort steht noch nicht fest (wird dezent markiert)
-  //   link: ''                      // optional: Anmeldung oder Details
+  //   link: '',                     // optional: Anmeldung oder Details
+  //   en: {                         // optional: englische Fassung für die Seite /en/.
+  //     titel: 'Talk: What is AI risk?',   // Was hier fehlt, steht dort auf Deutsch.
+  //     untertitel: 'An introduction for anyone who is curious.',
+  //     etikett: 'Demonstration'
+  //   }
   // },
   termine: [
     {
@@ -51,7 +56,12 @@ window.PAUSEAI_AT = {
       etikett: 'Demonstrationsteilnahme',
       untertitel: 'Ein paar von uns sind Teil der Demo vor dem Landhaus und verteilen Flyer.',
       ort: 'Tiroler Landhaus, Eduard-Wallnöfer-Platz 3, 6020 Innsbruck',
-      link: ''
+      link: '',
+      en: {
+        titel: 'At the demonstration outside the Tyrolean state parliament',
+        etikett: 'Demonstration',
+        untertitel: 'Some of us are joining the demonstration and handing out flyers.'
+      }
     },
     {
       datum: '2026-12-01',
@@ -59,7 +69,12 @@ window.PAUSEAI_AT = {
       titel: 'Live-Treffen PauseAI',
       untertitel: 'Zum Kennenlernen und Austauschen.',
       ort: 'Café Eiles, Josefstädter Straße 2, 1080 Wien',
-      link: ''
+      link: '',
+      en: {
+        titel: 'PauseAI in-person meetup',
+        untertitel: 'A chance to meet and exchange ideas.',
+        ort: 'Café Eiles, Josefstädter Straße 2, 1080 Vienna'
+      }
     }
   ]
 };
