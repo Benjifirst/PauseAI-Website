@@ -55,6 +55,16 @@
     });
   });
 
+  // Links auf eine Frage klappen sie auf. Beim Klick statt bei hashchange, weil ein zweiter Klick auf denselben Link den Hash nicht ändert
+  function frageOeffnen(id) {
+    var d = id && document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  }
+  frageOeffnen(location.hash.slice(1));
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () { frageOeffnen(a.getAttribute('href').slice(1)); });
+  });
+
   // Forderungen: Überschrift antippen klappt die Erklärung auf
   document.querySelectorAll('.demands li').forEach(function (li) {
     var h = li.querySelector('h3');
