@@ -14,7 +14,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 | `js/main.js` | Logik: nächster Donnerstag-Call, Countdown, Terminliste |
 | `js/zurueck.js` | „Zurück zur Startseite“ auf Unterseiten: kehrt an die vorherige Stelle zurück |
 | `css/style.css` | Gestaltung |
-| `impressum.html`, `datenschutz.html` | Rechtliches; Name und E-Mail stehen dort nur als `%%IMPRESSUM_…%%` (siehe „Veröffentlichen“) |
+| `impressum.html`, `datenschutz.html` | Rechtliches: Medieninhaber, Kontakt, Datenschutz |
 | `.github/workflows/pages.yml` | Veröffentlicht die Seite bei jedem Push auf `main` |
 | `assets/` | Logo, Icons, Vorschaubild für geteilte Links (`vorschau-startseite.jpg`), Protestfoto für den Kopf am Handy (`assets/fotos/`) |
 | `fonts/PoiretOne-Regular.ttf`, `fonts/OFL.txt` | Titelschrift, lokal eingebunden (kein Google Fonts), mit Lizenztext |
@@ -30,10 +30,10 @@ Fast alles, was sich regelmäßig ändert, steht in **`js/inhalte.js`**. Dort re
 Unter `termine` einen Eintrag ergänzen:
 
 ```js
-{ datum: '2026-12-03', beginn: '18:30', titel: 'Vortragsabend', untertitel: '…', ort: 'Wien, …', link: '' },
+{ datum: '2026-12-03', beginn: '18:30', ende: '20:00', titel: 'Vortragsabend', untertitel: '…', ort: 'Wien, …', link: '' },
 ```
 
-Vergangene Termine verschwinden automatisch. Der wöchentliche Donnerstag-Call (19:00, Wiener Zeit) wird automatisch berechnet. Fällt ein Call aus, das Datum unter `wochenCall.ausfaelle` eintragen.
+Optional: `bis` für mehrtägige Termine (gleiche Uhrzeit an jedem Tag) und `etikett` für ein Etikett beim Titel, z. B. `'Demonstrationsteilnahme'`. Vergangene Termine verschwinden automatisch. Der wöchentliche Donnerstag-Call (19:00, Wiener Zeit) wird automatisch berechnet. Fällt ein Call aus, das Datum unter `wochenCall.ausfaelle` eintragen.
 
 ## Mitarbeiten
 
@@ -61,7 +61,7 @@ Bitte keine privaten Daten (Telefonnummern, Privatadressen, Passwörter) ins Rep
 
 Jeder Push auf `main` geht automatisch auf https://pauseai.at online (GitHub Pages, siehe Reiter *Actions*).
 
-Der Name im Impressum und in der Datenschutzerklärung steht absichtlich nicht im Code. Er liegt als Secret unter *Settings → Secrets and variables → Actions* (`IMPRESSUM_NAME`) und wird beim Veröffentlichen eingesetzt. Lokal sieht man deshalb nur den Platzhalter. Fehlt das Secret, bricht die Veröffentlichung ab. Die Kontakt-E-Mail (offizielle PauseAI-Adresse) steht direkt in `js/inhalte.js`, `impressum.html` und `datenschutz.html`.
+Name und Ort im Impressum und in der Datenschutzerklärung stehen direkt im Code, ebenso die Kontakt-E-Mail (offizielle PauseAI-Adresse) in `js/inhalte.js`, `impressum.html` und `datenschutz.html`. Secrets braucht die Veröffentlichung keine.
 
 ## Lokal ansehen
 

@@ -137,9 +137,6 @@
     external(a, cfg.whatsapp);
   });
 
-  // Platzhalter (lokal, ohne eingesetztes Secret) wie ein leeres Feld behandeln
-  if (cfg.email && cfg.email.indexOf('%%') === 0) cfg.email = '';
-
   document.querySelectorAll('[data-email]').forEach(function (a) {
     if (!cfg.email) { a.hidden = true; return; }
     a.hidden = false;
@@ -164,6 +161,9 @@
     cd.textContent = n.live ? 'Läuft gerade' : countdownText(n.start - now);
     cd.classList.toggle('live', n.live);
 
+    var wd = document.querySelector('[data-weekly] .k .big');
+    if (wd) wd.textContent = WOCHENTAGE[cfg.wochenCall.wochentag].slice(0, 2);
+
     // Zeile in der Terminliste: Standard-Uhrzeit aus inhalte.js, beim nächsten Call
     // mit abweichender Uhrzeit ein Hinweis, damit oben und unten dasselbe steht.
     var time = document.querySelector('[data-weekly] [data-call-time]');
@@ -182,10 +182,12 @@
     var now = new Date(viennaNow());
     var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
 
+    function tag(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
     var items = (cfg.termine || []).map(function (t) {
-      var p = t.datum.split('-');
-      return Object.assign({ ts: Date.UTC(+p[0], +p[1] - 1, +p[2]) }, t);
-    }).filter(function (t) { return t.ts >= today; })
+      var ts = tag(t.datum);
+      // Mehrtägige Termine (bis) bleiben bis zum letzten Tag sichtbar
+      return Object.assign({ ts: ts, tsBis: t.bis ? tag(t.bis) : ts }, t);
+    }).filter(function (t) { return t.tsBis >= today; })
       .sort(function (a, b) { return a.ts - b.ts; });
 
     if (!items.length) {
@@ -195,20 +197,36 @@
 
     items.forEach(function (t, i) {
       var d = new Date(t.ts);
+      var b = new Date(t.tsBis);
+      var mehrtaegig = t.tsBis > t.ts;
       var row = el('article', 'row');
 
       var k = el('div', 'k date');
-      k.appendChild(el('span', 'big', String(d.getUTCDate()).padStart(2, '0') + '.'));
-      k.appendChild(document.createTextNode(' ' + MONATE_KURZ[d.getUTCMonth()] + ' ' + d.getUTCFullYear()));
+      var tagText = String(d.getUTCDate()).padStart(2, '0') + '.';
+      if (mehrtaegig) {
+        // „16.–17. Dez“, über einen Monatswechsel „30. Dez – 02. Jän“
+        tagText += b.getUTCMonth() === d.getUTCMonth()
+          ? '–' + String(b.getUTCDate()).padStart(2, '0') + '.'
+          : ' ' + MONATE_KURZ[d.getUTCMonth()] + ' – ' + String(b.getUTCDate()).padStart(2, '0') + '.';
+      }
+      k.appendChild(el('span', 'big', tagText));
+      k.appendChild(document.createTextNode(' ' + MONATE_KURZ[b.getUTCMonth()] + ' ' + b.getUTCFullYear()));
       row.appendChild(k);
 
       var body = el('div');
       var h = el('h3', null, t.titel);
-      if (i === 0) h.appendChild(el('span', 'tag', 'Als Nächstes'));
+      if (t.etikett) h.appendChild(el('span', 'tag', t.etikett));
+      else if (i === 0) h.appendChild(el('span', 'tag', 'Als Nächstes'));
       body.appendChild(h);
       if (t.untertitel) body.appendChild(el('p', null, t.untertitel));
       var meta = el('div', 'meta');
-      meta.appendChild(el('span', null, WOCHENTAGE[d.getUTCDay()] + (t.beginn ? ', ' + t.beginn + ' Uhr' : '')));
+      var tage = WOCHENTAGE[d.getUTCDay()];
+      if (mehrtaegig) {
+        var zweiTage = t.tsBis - t.ts === 864e5;
+        tage += (zweiTage ? ' und ' : ' bis ') + WOCHENTAGE[b.getUTCDay()];
+      }
+      var zeit = t.beginn ? t.beginn + (t.ende ? ' bis ' + t.ende : '') + ' Uhr' : '';
+      meta.appendChild(el('span', null, tage + (zeit ? ', ' + (mehrtaegig ? 'jeweils ' : '') + zeit : '')));
       if (t.ort) meta.appendChild(el('span', t.ortOffen ? 'open' : null, t.ort));
       body.appendChild(meta);
       row.appendChild(body);
@@ -216,6 +234,7 @@
       var end = el('div');
       if (t.link) {
         var a = el('a', 'button small', 'Details');
+        a.setAttribute('aria-label', 'Details zu „' + t.titel + '“');
         external(a, t.link);
         end.appendChild(a);
       }
