@@ -203,6 +203,16 @@ section.block.last { padding-bottom: var(--section); }
 .card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; flex: 1; }
 .card p:last-child { margin-bottom: 0; }
 .card .button, .card .actions { align-self: flex-start; }
+/* Mitglied werden: Hinweis auf der Startseite, Formular von pauseai.info auf eigener Seite; die Höhe setzt js/formular.js nach den Meldungen des Formulars */
+.formular { margin-top: 40px; max-width: 680px; }
+/* Das Formular hat innen 19px Rand. Es ragt um so viel hinaus, damit sein Kasten an der linken Kante beginnt wie der Text, am Handy höchstens bis zum Seitenrand */
+#anmeldeformular {
+  --ueberstand: min(19px, var(--gap));
+  display: block; width: calc(100% + 2 * var(--ueberstand)); max-width: 718px; height: 760px;
+  border: 0; margin: 24px calc(-1 * var(--ueberstand)) 0;
+}
+/* Firefox zeigt den Fokusrahmen sonst um das ganze Formular; die Felder darin haben ihren eigenen */
+#anmeldeformular:focus-visible { outline: 0; }
 /* In Info-Karten ist der Knopf ein Textlink mit Pfeil; bei Mitmachen bleiben es Knöpfe */
 #ueber-uns .card .button, #warum .card .button { border: 0; padding: 0 0 2px; background: none; border-bottom: 1px solid currentColor; color: inherit; }
 #ueber-uns .card .button::after, #warum .card .button::after { content: ' →'; }

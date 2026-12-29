@@ -10,6 +10,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 |---|---|
 | `index.html` | Startseite: Über uns, Warum, Forderungen, Termine, Häufige Fragen, Mitmachen & Kontakt |
 | `vorschlag.html`, `weiterlesen.html` | Eigene Seiten: unser Vorschlag, Lesestoff und Links |
+| `mitglied-werden.html`, `js/formular.js` | Anmeldeformular von PauseAI Global (eingebettet von pauseai.info); das Skript passt die Höhe an und scrollt nach dem Absenden nach oben |
 | `js/inhalte.js` | **Hier pflegen:** Call-Link, WhatsApp, E-Mail, Termine |
 | `js/main.js` | Logik: nächster Donnerstag-Call, Countdown, Terminliste |
 | `js/zurueck.js` | „Zurück zur Startseite“ auf Unterseiten: kehrt an die vorherige Stelle zurück |
