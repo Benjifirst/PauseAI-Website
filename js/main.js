@@ -65,25 +65,24 @@
     a.addEventListener('click', function () { frageOeffnen(a.getAttribute('href').slice(1)); });
   });
 
-  // Forderungen: Überschrift antippen klappt die Erklärung auf
+  // Forderungen: Überschrift antippen klappt die Erklärung auf. Am Handy steckt der Text der Überschrift
+  // in einem echten Knopf: So bleibt sie für Screenreader eine Überschrift und lässt sich mit der Tastatur bedienen.
   document.querySelectorAll('.demands li').forEach(function (li) {
     var h = li.querySelector('h3');
-    function toggle() {
-      if (!handy.matches) return;
-      h.setAttribute('aria-expanded', li.classList.toggle('open') ? 'true' : 'false');
-    }
+    var knopf = el('button', '', h.textContent);
+    knopf.type = 'button';
     function setup() {
       if (handy.matches) {
-        h.setAttribute('tabindex', '0'); h.setAttribute('role', 'button');
-        h.setAttribute('aria-expanded', li.classList.contains('open') ? 'true' : 'false');
+        knopf.setAttribute('aria-expanded', li.classList.contains('open') ? 'true' : 'false');
+        h.replaceChildren(knopf);
       } else {
-        h.removeAttribute('tabindex'); h.removeAttribute('role'); h.removeAttribute('aria-expanded');
+        h.textContent = knopf.textContent;
       }
     }
-    // Ein Klick auf einen Quellenlink soll nur den Link öffnen, nicht zuklappen
-    li.addEventListener('click', function (e) { if (!e.target.closest('a')) toggle(); });
-    h.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    // Gilt für die ganze Zeile, auch für den Knopf. Ein Klick auf einen Quellenlink soll nur den Link öffnen, nicht zuklappen
+    li.addEventListener('click', function (e) {
+      if (!handy.matches || e.target.closest('a')) return;
+      knopf.setAttribute('aria-expanded', li.classList.toggle('open') ? 'true' : 'false');
     });
     setup();
     if (handy.addEventListener) handy.addEventListener('change', setup); else handy.addListener(setup);

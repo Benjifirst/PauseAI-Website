@@ -310,8 +310,8 @@ a.row:hover .arrow { transform: translateX(4px); }
 .quellen .row p { margin-top: 4px; max-width: 68ch; }
 
 .rows.plain .row { grid-template-columns: 1fr; }
-.rows.plain h3 { display: flex; align-items: baseline; gap: 12px; }
-.rows.plain h3::before { content: ''; width: var(--dot); height: var(--dot); background: var(--gold); flex: none; position: relative; top: -2px; }
+.rows.plain h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 2px; padding: 0; border: 0; font-size: 17px; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.rows.plain h2::before { content: ''; width: var(--dot); height: var(--dot); background: var(--gold); flex: none; position: relative; top: -2px; }
 .rows.plain p { padding-left: calc(var(--dot) + 12px); }
 
 /* ---------- Zitate (gleiches Raster wie Zeilen) ---------- */
@@ -499,6 +499,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .js .demands li::after { content: '+'; font: 300 24px/1 var(--body); color: var(--gold-deep); }
   .js .demands li.open::after { content: '–'; }
   .js .demands h3 { padding-top: 6px; }
+  .demands h3 button { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .js .demands li:not(.open) p { display: none; }
   .js .demands li p { padding-top: 6px; }
 }
