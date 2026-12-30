@@ -127,7 +127,7 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .lang:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
 
 .nav { display: flex; align-items: center; gap: 2px; }
-.nav a { text-decoration: none; font-size: 14px; padding: 8px 10px; }
+.nav a { text-decoration: none; font-size: 14px; padding: 8px 10px; white-space: nowrap; }
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
 .nav .button { margin-left: 8px; }
 
@@ -163,8 +163,8 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .hero-grid { display: grid; grid-template-columns: 1fr var(--hero-side); gap: 48px; align-items: end; }
 .hero h1 { font: 400 clamp(44px, 8vw, 76px)/1.04 var(--title); letter-spacing: .06em; margin: 24px 0 16px; }
 .hero h1 em { font-style: normal; border-bottom: 2px solid var(--gold); }
-/* Englisch: „loss of control.“ bleibt am Laptop in einer Zeile (am Handy darf es umbrechen) */
-@media (min-width: 641px) { .hero h1 em.zusammen { white-space: nowrap; } }
+/* Englisch: „loss of control.“ bleibt in einer Zeile, wo sie breit genug ist (am Handy und knapp über 860px darf es umbrechen) */
+@media (min-width: 641px) and (max-width: 860px), (min-width: 941px) { .hero h1 em.zusammen { white-space: nowrap; } }
 .hero .lead { font-size: 18px; max-width: 54ch; margin: 0 0 32px; }
 
 /* Stecker-Animation neben der Überschrift (js/stecker.js) */
@@ -212,6 +212,16 @@ section.block.last { padding-bottom: var(--section); }
 .card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; flex: 1; }
 .card p:last-child { margin-bottom: 0; }
 .card .button, .card .actions { align-self: flex-start; }
+/* Mitglied werden: Hinweis auf der Startseite, Formular von pauseai.info auf eigener Seite; die Höhe setzt js/formular.js nach den Meldungen des Formulars */
+.formular { margin-top: 40px; max-width: 680px; }
+/* Das Formular hat innen 19px Rand. Es ragt um so viel hinaus, damit sein Kasten an der linken Kante beginnt wie der Text, am Handy höchstens bis zum Seitenrand */
+#anmeldeformular {
+  --ueberstand: min(19px, var(--gap));
+  display: block; width: calc(100% + 2 * var(--ueberstand)); max-width: 718px; height: 760px;
+  border: 0; margin: 24px calc(-1 * var(--ueberstand)) 0;
+}
+/* Firefox zeigt den Fokusrahmen sonst um das ganze Formular; die Felder darin haben ihren eigenen */
+#anmeldeformular:focus-visible { outline: 0; }
 /* In Info-Karten ist der Knopf ein Textlink mit Pfeil; bei Mitmachen bleiben es Knöpfe */
 #ueber-uns .card .button, #warum .card .button, #about .card .button, #why .card .button { border: 0; padding: 0 0 2px; background: none; border-bottom: 1px solid currentColor; color: inherit; }
 #ueber-uns .card .button::after, #warum .card .button::after, #about .card .button::after, #why .card .button::after { content: ' →'; }
@@ -250,8 +260,6 @@ section.block.last { padding-bottom: var(--section); }
 .demands .num { font: 400 40px/1 var(--title); color: var(--gold-deep); }
 .demands h3 { margin-bottom: 2px; }
 .demands p { margin: 0; color: var(--muted); font-size: 15px; }
-.goal { margin: 28px 0 0; padding: 20px 24px; border-left: 2px solid var(--gold); background: var(--panel); font-size: 17px; max-width: 70ch; }
-.goal b { font-weight: 600; }
 
 /* Quellenangabe unter einem Text */
 .src { font-size: 14px; color: var(--muted); }
@@ -311,8 +319,8 @@ a.row:hover .arrow { transform: translateX(4px); }
 .quellen .row p { margin-top: 4px; max-width: 68ch; }
 
 .rows.plain .row { grid-template-columns: 1fr; }
-.rows.plain h3 { display: flex; align-items: baseline; gap: 12px; }
-.rows.plain h3::before { content: ''; width: var(--dot); height: var(--dot); background: var(--gold); flex: none; position: relative; top: -2px; }
+.rows.plain h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 2px; padding: 0; border: 0; font-size: 17px; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.rows.plain h2::before { content: ''; width: var(--dot); height: var(--dot); background: var(--gold); flex: none; position: relative; top: -2px; }
 .rows.plain p { padding-left: calc(var(--dot) + 12px); }
 
 /* ---------- Zitate (gleiches Raster wie Zeilen) ---------- */
@@ -356,6 +364,27 @@ ul.marks li { padding: 6px 0 6px 22px; position: relative; }
 ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width: var(--dot); height: var(--dot); background: var(--gold); }
 .todo { background: var(--sunk); border-left: 2px solid var(--at-red); padding: 2px 6px; }
 
+/* ---------- Menü eingeklappt ----------
+   Früher als der Rest der Seite: Darunter passen die Menüpunkte nicht mehr in eine Zeile. */
+@media (max-width: 940px) {
+  .nav-toggle { display: inline-flex; order: 1; }   /* steht im HTML vor dem Menü (Tab-Reihenfolge), sichtbar ganz rechts */
+  .nav {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--ground); border-bottom: 1px solid var(--ink);
+    flex-direction: column; align-items: stretch; padding: 8px var(--gap) 16px; gap: 0;
+  }
+  .nav.open { display: flex; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }   /* Handy quer: Das Menü ist höher als der Bildschirm und muss scrollen */
+
+  /* Ohne JavaScript: kein Menü-Knopf, die Links stehen offen unter der Wortmarke */
+  html:not(.js) .nav-toggle { display: none; }
+  html:not(.js) .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 8px; row-gap: 4px; }
+  html:not(.js) .nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; width: 100%; order: 2; padding: 0; border: 0; background: none; }
+  html:not(.js) .nav a { border-bottom: 0; padding: 8px 12px 8px 0; }
+  html:not(.js) .nav .button { margin: 0; padding: 8px 12px; }
+  .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav .button { margin: 12px 0 0; padding: 11px 14px; border-bottom-color: var(--ink); text-align: center; }
+}
+
 /* ---------- Schmal ---------- */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -367,23 +396,6 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .head { grid-template-columns: 1fr; gap: 16px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
-
-  .nav-toggle { display: inline-flex; order: 1; }   /* steht im HTML vor dem Menü (Tab-Reihenfolge), sichtbar ganz rechts */
-  .nav {
-    display: none; position: absolute; top: 64px; left: 0; right: 0;
-    background: var(--ground); border-bottom: 1px solid var(--ink);
-    flex-direction: column; align-items: stretch; padding: 8px var(--gap) 16px; gap: 0;
-  }
-  .nav.open { display: flex; }
-
-  /* Ohne JavaScript: kein Menü-Knopf, die Links stehen offen unter der Wortmarke */
-  html:not(.js) .nav-toggle { display: none; }
-  html:not(.js) .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 8px; row-gap: 4px; }
-  html:not(.js) .nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; width: 100%; order: 2; padding: 0; border: 0; background: none; }
-  html:not(.js) .nav a { border-bottom: 0; padding: 8px 12px 8px 0; }
-  html:not(.js) .nav .button { margin: 0; padding: 8px 12px; }
-  .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .nav .button { margin: 12px 0 0; padding: 11px 14px; border-bottom-color: var(--ink); text-align: center; }
 }
 
 @media (max-width: 640px) {
@@ -403,7 +415,6 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .row > :nth-child(2) { grid-column: 1; }
   .demands li { grid-template-columns: 32px 1fr; align-items: start; padding: 16px 0; }
   .demands .num { font-size: 32px; }
-  .goal { padding: 16px 18px; font-size: 16px; }
   .quote { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
   .quote .k { padding-top: 0; }
   .brand-name { font-size: 17px; letter-spacing: .16em; margin-right: -.16em; }
@@ -492,11 +503,12 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   #forderungen .more-btn, #forderungen .more, #demands .more-btn, #demands .more { order: 2; }
   #forderungen .label.sub, #demands .label.sub { margin-top: 8px; }
   .js #mehr-arbeit > .label.sub, .js #more-work > .label.sub { display: none; }
-  #forderungen .goal, #demands .goal { margin-bottom: 24px; }
+  #forderungen .demands, #demands .demands { margin-bottom: 24px; }
   .js .demands li { grid-template-columns: 32px 1fr 20px; cursor: pointer; }
   .js .demands li::after { content: '+'; font: 300 24px/1 var(--body); color: var(--gold-deep); }
   .js .demands li.open::after { content: '–'; }
   .js .demands h3 { padding-top: 6px; }
+  .demands h3 button { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .js .demands li:not(.open) p { display: none; }
   .js .demands li p { padding-top: 6px; }
 }

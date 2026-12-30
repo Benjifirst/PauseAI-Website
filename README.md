@@ -10,6 +10,8 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 |---|---|
 | `index.html` | Startseite: Über uns, Warum, Forderungen, Termine, Häufige Fragen, Mitmachen & Kontakt |
 | `vorschlag.html`, `weiterlesen.html` | Eigene Seiten: unser Vorschlag, Lesestoff und Links |
+| `mitglied-werden.html`, `js/formular.js` | Anmeldeformular von PauseAI Global (eingebettet von pauseai.info); das Skript passt die Höhe an und scrollt nach dem Absenden nach oben |
+| `en/` | Englische Fassung: Startseite, `proposal.html`, `further-reading.html`, `become-a-member.html`. Änderungen an den deutschen Texten dort nachziehen |
 | `js/inhalte.js` | **Hier pflegen:** Call-Link, WhatsApp, E-Mail, Termine |
 | `js/main.js` | Logik: nächster Donnerstag-Call, Countdown, Terminliste |
 | `js/zurueck.js` | „Zurück zur Startseite“ auf Unterseiten: kehrt an die vorherige Stelle zurück |
@@ -33,7 +35,7 @@ Unter `termine` einen Eintrag ergänzen:
 { datum: '2026-12-03', beginn: '18:30', ende: '20:00', titel: 'Vortragsabend', untertitel: '…', ort: 'Wien, …', link: '' },
 ```
 
-Optional: `bis` für mehrtägige Termine (gleiche Uhrzeit an jedem Tag) und `etikett` für ein Etikett beim Titel, z. B. `'Demonstrationsteilnahme'`. Vergangene Termine verschwinden automatisch. Der wöchentliche Donnerstag-Call (19:00, Wiener Zeit) wird automatisch berechnet. Fällt ein Call aus, das Datum unter `wochenCall.ausfaelle` eintragen.
+Optional: `bis` für mehrtägige Termine (gleiche Uhrzeit an jedem Tag) und `etikett` für ein Etikett beim Titel, z. B. `'Demonstrationsteilnahme'`. Unter `en` stehen die englischen Texte für `/en/`; was dort fehlt, erscheint auf Deutsch. Vergangene Termine verschwinden automatisch. Der wöchentliche Donnerstag-Call (19:00, Wiener Zeit) wird automatisch berechnet. Fällt ein Call aus, das Datum unter `wochenCall.ausfaelle` eintragen.
 
 ## Mitarbeiten
 
