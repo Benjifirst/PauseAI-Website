@@ -8,7 +8,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite: Über uns, Warum, Forderungen, Termine, Häufige Fragen, Mitmachen & Kontakt |
+| `index.html` | Startseite: Über uns, Warum, Forderungen, Aktionen, Termine, Häufige Fragen, Mitmachen & Kontakt |
 | `vorschlag.html`, `weiterlesen.html` | Eigene Seiten: unser Vorschlag, Lesestoff und Links |
 | `mitglied-werden.html`, `js/formular.js` | Anmeldeformular von PauseAI Global (eingebettet von pauseai.info); das Skript passt die Höhe an und scrollt nach dem Absenden nach oben |
 | `js/inhalte.js` | **Hier pflegen:** Call-Link, WhatsApp, E-Mail, Termine |
@@ -21,6 +21,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, Frameworks oder externe Abh
 | `fonts/PoiretOne-Regular.ttf`, `fonts/OFL.txt` | Titelschrift, lokal eingebunden (kein Google Fonts), mit Lizenztext |
 | `404.html` | Fehlerseite für unbekannte Adressen |
 | `robots.txt`, `sitemap.xml` | Für Suchmaschinen; neue Unterseiten in `sitemap.xml` ergänzen |
+| `dokumente/` | PDFs zum Lesen und Herunterladen (Abschnitt „Aktionen“) |
 
 ## Häufige Änderungen
 
