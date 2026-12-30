@@ -364,7 +364,7 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
     background: var(--ground); border-bottom: 1px solid var(--ink);
     flex-direction: column; align-items: stretch; padding: 8px var(--gap) 16px; gap: 0;
   }
-  .nav.open { display: flex; }
+  .nav.open { display: flex; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }   /* Handy quer: Das Menü ist höher als der Bildschirm und muss scrollen */
 
   /* Ohne JavaScript: kein Menü-Knopf, die Links stehen offen unter der Wortmarke */
   html:not(.js) .nav-toggle { display: none; }
