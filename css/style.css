@@ -120,7 +120,7 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .brand-mark img { width: 100%; height: 100%; }
 
 .nav { display: flex; align-items: center; gap: 2px; }
-.nav a { text-decoration: none; font-size: 14px; padding: 8px 10px; }
+.nav a { text-decoration: none; font-size: 14px; padding: 8px 10px; white-space: nowrap; }
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
 .nav .button { margin-left: 8px; }
 
@@ -203,6 +203,16 @@ section.block.last { padding-bottom: var(--section); }
 .card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; flex: 1; }
 .card p:last-child { margin-bottom: 0; }
 .card .button, .card .actions { align-self: flex-start; }
+/* Mitglied werden: Hinweis auf der Startseite, Formular von pauseai.info auf eigener Seite; die Höhe setzt js/formular.js nach den Meldungen des Formulars */
+.formular { margin-top: 40px; max-width: 680px; }
+/* Das Formular hat innen 19px Rand. Es ragt um so viel hinaus, damit sein Kasten an der linken Kante beginnt wie der Text, am Handy höchstens bis zum Seitenrand */
+#anmeldeformular {
+  --ueberstand: min(19px, var(--gap));
+  display: block; width: calc(100% + 2 * var(--ueberstand)); max-width: 718px; height: 760px;
+  border: 0; margin: 24px calc(-1 * var(--ueberstand)) 0;
+}
+/* Firefox zeigt den Fokusrahmen sonst um das ganze Formular; die Felder darin haben ihren eigenen */
+#anmeldeformular:focus-visible { outline: 0; }
 /* In Info-Karten ist der Knopf ein Textlink mit Pfeil; bei Mitmachen bleiben es Knöpfe */
 #ueber-uns .card .button, #warum .card .button { border: 0; padding: 0 0 2px; background: none; border-bottom: 1px solid currentColor; color: inherit; }
 #ueber-uns .card .button::after, #warum .card .button::after { content: ' →'; }
@@ -345,6 +355,27 @@ ul.marks li { padding: 6px 0 6px 22px; position: relative; }
 ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width: var(--dot); height: var(--dot); background: var(--gold); }
 .todo { background: var(--sunk); border-left: 2px solid var(--at-red); padding: 2px 6px; }
 
+/* ---------- Menü eingeklappt ----------
+   Früher als der Rest der Seite: Darunter passen die Menüpunkte nicht mehr in eine Zeile. */
+@media (max-width: 940px) {
+  .nav-toggle { display: inline-flex; order: 1; }   /* steht im HTML vor dem Menü (Tab-Reihenfolge), sichtbar ganz rechts */
+  .nav {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--ground); border-bottom: 1px solid var(--ink);
+    flex-direction: column; align-items: stretch; padding: 8px var(--gap) 16px; gap: 0;
+  }
+  .nav.open { display: flex; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }   /* Handy quer: Das Menü ist höher als der Bildschirm und muss scrollen */
+
+  /* Ohne JavaScript: kein Menü-Knopf, die Links stehen offen unter der Wortmarke */
+  html:not(.js) .nav-toggle { display: none; }
+  html:not(.js) .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 8px; row-gap: 4px; }
+  html:not(.js) .nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; width: 100%; order: 2; padding: 0; border: 0; background: none; }
+  html:not(.js) .nav a { border-bottom: 0; padding: 8px 12px 8px 0; }
+  html:not(.js) .nav .button { margin: 0; padding: 8px 12px; }
+  .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav .button { margin: 12px 0 0; padding: 11px 14px; border-bottom-color: var(--ink); text-align: center; }
+}
+
 /* ---------- Schmal ---------- */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -356,23 +387,6 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .head { grid-template-columns: 1fr; gap: 16px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
-
-  .nav-toggle { display: inline-flex; order: 1; }   /* steht im HTML vor dem Menü (Tab-Reihenfolge), sichtbar ganz rechts */
-  .nav {
-    display: none; position: absolute; top: 64px; left: 0; right: 0;
-    background: var(--ground); border-bottom: 1px solid var(--ink);
-    flex-direction: column; align-items: stretch; padding: 8px var(--gap) 16px; gap: 0;
-  }
-  .nav.open { display: flex; }
-
-  /* Ohne JavaScript: kein Menü-Knopf, die Links stehen offen unter der Wortmarke */
-  html:not(.js) .nav-toggle { display: none; }
-  html:not(.js) .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 8px; row-gap: 4px; }
-  html:not(.js) .nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; width: 100%; order: 2; padding: 0; border: 0; background: none; }
-  html:not(.js) .nav a { border-bottom: 0; padding: 8px 12px 8px 0; }
-  html:not(.js) .nav .button { margin: 0; padding: 8px 12px; }
-  .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .nav .button { margin: 12px 0 0; padding: 11px 14px; border-bottom-color: var(--ink); text-align: center; }
 }
 
 @media (max-width: 640px) {
