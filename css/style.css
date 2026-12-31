@@ -5,8 +5,8 @@
    Regeln (überall gleich):
    · Eine linke Kante: Überschriften, Karten, Zeilen und Zitate beginnen bündig.
    · Eine Marke: Goldquadrat + gesperrte Versalien in Gold (.kicker, .label, .row .k).
-   · Schwarz = Aufruf (.card.dark). Hauptknopf (.primary) nur im
-     Kopfbereich, im Menü und im Schlussaufruf.
+   · Schwarz = Aufruf (.schritt), der Knopf darauf ist gold. Hauptknopf
+     (.primary) nur im Kopfbereich, im Menü und auf der 404-Seite.
 
    Bausteine:
    .section-title  Abschnittskopf: Name in Versalien, schwarze Linie
@@ -14,6 +14,7 @@
    .cards/.card    Karten mit Goldlinie links: Überschrift (Titelschrift), Text, Link/Knopf
    .block.dark     schwarzer Abschnitt (Warum)
    .rows/.row      Zeilenliste: Marke links, Inhalt Mitte, Aktion rechts
+   .schritt        schwarzer Kasten für den wichtigsten Schritt (Mitmachen), darunter .rows.wege
    .facts/.fact    große Zahl in Gold, kurzer Text, Quelle als Link (Warum)
    .faq            Fragen zum Aufklappen (details/summary), Quelle als Link */
 
@@ -76,7 +77,7 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 
 /* ---------- Marken (gesperrte Versalien) ---------- */
 .kicker, .label, .row .k, .section-title, .tag,
-.footer-grid h4, .page h2, .next-call .wd, .next-call .mon {
+.footer-grid h4, .page h2, .date .wd, .date .mon {
   font-size: 12px; line-height: 1.5; letter-spacing: var(--caps); text-transform: uppercase;
 }
 
@@ -170,11 +171,11 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 /* rechte Spalte so breit wie die Animation darüber (--hero-side): der Anmelde-Knopf steht mittig unter dem Logo */
 .next-call .go { justify-content: center; }
 /* Das Datum setzt main.js ein: ohne JavaScript fällt die Spalte weg */
-html:not(.js) .next-call .date { display: none; }
-html:not(.js) .next-call .info { grid-column: 1 / 3; }
-.next-call .date { display: flex; flex-direction: column; align-items: center; text-align: center; }
+html:not(.js) .next-call .date, html:not(.js) .schritt .date { display: none; }
+html:not(.js) .next-call .info, html:not(.js) .schritt .info { grid-column: 1 / 3; }
+.next-call .date, .schritt .date { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .next-call .wd, .next-call .mon { color: var(--gold-deep); }
-.next-call .day { font: 400 44px/1 var(--title); -webkit-text-stroke: .025em currentColor; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.date .day { font: 400 44px/1 var(--title); -webkit-text-stroke: .025em currentColor; margin: 2px 0; font-variant-numeric: tabular-nums; }
 .next-call .info { display: flex; flex-direction: column; gap: 2px; }
 .next-call .info strong { font-weight: 600; font-size: 17px; }
 .next-call .meta { color: var(--muted); font-size: 14px; }
@@ -203,9 +204,8 @@ section.block.last { padding-bottom: var(--section); }
 .card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; flex: 1; }
 .card p:last-child { margin-bottom: 0; }
 .card .button, .card .actions { align-self: flex-start; }
-/* Mitglied werden: Hinweis auf der Startseite, Formular von pauseai.info auf eigener Seite; die Höhe setzt js/formular.js nach den Meldungen des Formulars */
-.formular { margin-top: 40px; max-width: 680px; }
-/* Das Formular hat innen 19px Rand. Es ragt um so viel hinaus, damit sein Kasten an der linken Kante beginnt wie der Text, am Handy höchstens bis zum Seitenrand */
+/* Mitglied werden: Formular von pauseai.info auf eigener Seite; die Höhe setzt js/formular.js nach den Meldungen des Formulars.
+   Das Formular hat innen 19px Rand. Es ragt um so viel hinaus, damit sein Kasten an der linken Kante beginnt wie der Text, am Handy höchstens bis zum Seitenrand */
 #anmeldeformular {
   --ueberstand: min(19px, var(--gap));
   display: block; width: calc(100% + 2 * var(--ueberstand)); max-width: 718px; height: 760px;
@@ -234,12 +234,20 @@ section.block.last { padding-bottom: var(--section); }
   .dark .fact p { color: var(--on-ink); }
 }
 
-.card.dark { background: var(--ink); color: #fff; border-color: var(--ink); border-top-color: var(--gold); }
-.card.dark p { color: var(--on-ink); }
-.card.dark .label { color: var(--gold-light); }
-.card.dark .label::before { background: var(--gold-light); }
-.card.dark .button { border-color: #fff; color: #fff; }
-.card.dark .button:hover { background: var(--ink-soft); }
+/* ---------- Mitmachen: ein Hauptschritt auf Schwarz, alles andere als Zeilen darunter ---------- */
+.schritt { background: var(--ink); color: #fff; padding: 28px; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+.schritt .date { padding-right: 28px; border-right: 1px solid var(--ink-soft); }
+.schritt .wd, .schritt .mon { color: var(--gold-light); }
+.schritt .day { font-size: 52px; }
+.schritt h3 { font: 400 30px/1.15 var(--title); letter-spacing: .02em; -webkit-text-stroke: .025em currentColor; margin-bottom: 8px; }
+.schritt p { margin: 0; color: var(--on-ink); }
+.schritt .meta { margin-top: 6px; font-size: 14px; }
+.schritt .button { background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); font-weight: 600; padding: 14px 22px; }
+.schritt .button:hover { background: #D6BA6A; }
+.schritt :focus-visible { outline-color: #fff; }
+.rows.wege { border-top: 0; margin-top: 12px; }
+.wege .row { grid-template-columns: 1fr auto; gap: 6px 32px; }
+.wege .row p { max-width: 62ch; }
 
 /* ---------- Forderungen ---------- */
 .label.sub { font-weight: 600; margin: 40px 0 16px; }
@@ -408,6 +416,13 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .demands .num { font-size: 32px; }
   .quote { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
   .quote .k { padding-top: 0; }
+  .schritt { margin: 0 calc(-1 * var(--gap)); padding: 24px var(--gap); grid-template-columns: auto 1fr; gap: 20px 16px; }
+  .schritt .date { padding-right: 16px; align-self: start; }
+  .schritt h3 { font-size: 25px; }
+  .schritt .button { grid-column: 1 / -1; text-align: center; }
+  .wege .row { grid-template-columns: 1fr; }
+  .wege .row .button { justify-self: start; }
+  .wege .row .button:not(.quiet) { margin: 6px 0 4px; }
   .brand-name { font-size: 17px; letter-spacing: .16em; margin-right: -.16em; }
   .site-header .wrap { gap: 12px; }
 

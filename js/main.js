@@ -142,7 +142,7 @@
   });
 
   document.querySelectorAll('[data-whatsapp]').forEach(function (a) {
-    if (!cfg.whatsapp) { a.hidden = true; return; }
+    if (!cfg.whatsapp) { (a.closest('.row') || a).hidden = true; return; }
     external(a, cfg.whatsapp);
   });
 
@@ -172,6 +172,12 @@
 
     var wd = document.querySelector('[data-weekly] .k .big');
     if (wd) wd.textContent = WOCHENTAGE[cfg.wochenCall.wochentag].slice(0, 2);
+
+    // Kasten bei „Mitmachen“: derselbe Termin wie oben
+    var kasten = document.getElementById('mitmachen-call');
+    if (kasten) ['.wd', '.day', '.mon', '.meta'].forEach(function (s) {
+      kasten.querySelector(s).textContent = box.querySelector(s).textContent;
+    });
 
     // Zeile in der Terminliste: Standard-Uhrzeit aus inhalte.js, beim nächsten Call
     // mit abweichender Uhrzeit ein Hinweis, damit oben und unten dasselbe steht.
