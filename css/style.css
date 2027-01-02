@@ -120,6 +120,13 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .brand-mark { display: block; width: 30px; height: 30px; flex: none; }
 .brand-mark img { width: 100%; height: 100%; }
 
+/* Sprachwechsel (EN/DE): kleines Kästchen vor dem Logo, auch am Handy sichtbar */
+.lang {
+  flex: none; font-size: 12px; line-height: 1; letter-spacing: .14em;
+  text-decoration: none; border: 1px solid var(--ink); padding: 7px 6px 6px 8px;
+}
+.lang:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a { text-decoration: none; font-size: 14px; padding: 8px 10px; white-space: nowrap; }
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
@@ -157,6 +164,8 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .hero-grid { display: grid; grid-template-columns: 1fr var(--hero-side); gap: 48px; align-items: end; }
 .hero h1 { font: 400 clamp(44px, 8vw, 76px)/1.04 var(--title); letter-spacing: .06em; margin: 24px 0 16px; }
 .hero h1 em { font-style: normal; border-bottom: 2px solid var(--gold); }
+/* Englisch: „loss of control.“ bleibt in einer Zeile, wo sie breit genug ist (am Handy und knapp über 860px darf es umbrechen) */
+@media (min-width: 641px) and (max-width: 860px), (min-width: 941px) { .hero h1 em.zusammen { white-space: nowrap; } }
 .hero .lead { font-size: 18px; max-width: 54ch; margin: 0 0 32px; }
 
 /* Stecker-Animation neben der Überschrift (js/stecker.js) */
@@ -214,9 +223,9 @@ section.block.last { padding-bottom: var(--section); }
 /* Firefox zeigt den Fokusrahmen sonst um das ganze Formular; die Felder darin haben ihren eigenen */
 #anmeldeformular:focus-visible { outline: 0; }
 /* In Info-Karten ist der Knopf ein Textlink mit Pfeil; bei Mitmachen bleiben es Knöpfe */
-#ueber-uns .card .button, #warum .card .button { border: 0; padding: 0 0 2px; background: none; border-bottom: 1px solid currentColor; color: inherit; }
-#ueber-uns .card .button::after, #warum .card .button::after { content: ' →'; }
-#ueber-uns .card .button:hover, #warum .card .button:hover { border-bottom-color: var(--gold); }
+#ueber-uns .card .button, #warum .card .button, #about .card .button, #why .card .button { border: 0; padding: 0 0 2px; background: none; border-bottom: 1px solid currentColor; color: inherit; }
+#ueber-uns .card .button::after, #warum .card .button::after, #about .card .button::after, #why .card .button::after { content: ' →'; }
+#ueber-uns .card .button:hover, #warum .card .button:hover, #about .card .button:hover, #why .card .button:hover { border-bottom-color: var(--gold); }
 
 /* ---------- Dunkler Abschnitt (Warum): nur am Handy schwarz ---------- */
 @media (max-width: 640px) {
@@ -505,11 +514,11 @@ ul.marks li::before { content: ''; position: absolute; left: 0; top: 15px; width
   .js .more { padding-top: 28px; }
 
   /* Forderungen: erst die vier Punkte, „So arbeiten wir“ danach zum Aufklappen */
-  #forderungen .wrap { display: flex; flex-direction: column; }
-  #forderungen .more-btn, #forderungen .more { order: 2; }
-  #forderungen .label.sub { margin-top: 8px; }
-  .js #mehr-arbeit > .label.sub { display: none; }
-  #forderungen .demands { margin-bottom: 24px; }
+  #forderungen .wrap, #demands .wrap { display: flex; flex-direction: column; }
+  #forderungen .more-btn, #forderungen .more, #demands .more-btn, #demands .more { order: 2; }
+  #forderungen .label.sub, #demands .label.sub { margin-top: 8px; }
+  .js #mehr-arbeit > .label.sub, .js #more-work > .label.sub { display: none; }
+  #forderungen .demands, #demands .demands { margin-bottom: 24px; }
   .js .demands li { grid-template-columns: 32px 1fr 20px; cursor: pointer; }
   .js .demands li::after { content: '+'; font: 300 24px/1 var(--body); color: var(--gold-deep); }
   .js .demands li.open::after { content: '–'; }
